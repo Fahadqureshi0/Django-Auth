@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Django App{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h2> Home </h2>
+        <p> Welcome, {{request.user.username}} </p>
+        <a href="{% url "protected" %}"> Go to Protected Page</a>
+        <form action = {% url "logout" %} method="post">
+            {% csrf_token %}
+            <button type="submit">logout</button>
+        </form>
+    </div>
+    <footer>
+        <p>&copy; 2025 My Django App</p>
+    </footer>
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
